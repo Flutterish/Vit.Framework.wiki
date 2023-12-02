@@ -1,0 +1,7 @@
+# Flow Space
+The UI space begins at (0,0) which is treated as "bottom left". This means X+ goes right and Y+ goes up. This applies both to positioning and UV.
+However, when layout containers lay-out their children, they do not necessarily think of space like this. Instead they use "flow space". This space constitutes of a "flow" and (optionally) "cross" direction. If you think of a layout where children are laid-out left-to-right and then top-to-bottom,
+the flow axis is right (X+) and cross is down (Y-). This fairly low-cost abstraction allows layout to be performed in any direction, for free. As an end user you will not have to think about this though, as the layout containers do this conversion from XY space to flow space and back when performing layout.
+
+# Layout Parameters
+The UI containers are usually capable of laying-out their children using some arguments. Such arguments may be global (such as collapsing margins, padding, the flow direction/origin, alignment) or per-child (such as margin size, target size). These arguments are usually given in `LayoutUnit`s. These are given in XY space and can be a mix of relative and absolute values. For example You could create a target size of `100% - 60` with `1f.Relative() - 60`. A thing to note is that for child sizing specifically, each one has a `RequiredSize`, computed from its own layout. When the parent uses sizing, it needs to allocate at least that amount of space for the child, regardless of a size parameter.
